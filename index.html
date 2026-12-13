@@ -18,12 +18,15 @@
         .qr-box { background: #fff; padding: 12px; border-radius: 12px; position: relative; box-shadow: 0 0 30px rgba(255,255,255,0.1); }
         .qr-box img { display: block; width: 110px; height: 110px; }
         .qr-icon-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #000; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 2px solid #fff; }
+        
         .edit-btn { display: none; margin-left: 10px; color: #888; cursor: pointer; font-size: 0.8em; transition: 0.2s; }
         .edit-btn:hover { color: #fff; }
         body.is-admin .edit-btn { display: inline-block; }
+        
         .card-edit-btn { display: none; position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 6px; color: #fff; font-size: 12px; cursor: pointer; z-index: 50; transition: 0.2s; }
         .card-edit-btn:hover { background: #fff; color: #000; }
         body.is-admin .card-edit-btn { display: block; }
+
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100; align-items: center; justify-content: center; }
         .modal.active { display: flex; }
         .modal-content { background: #111; border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 16px; width: 100%; max-width: 400px; }
@@ -38,6 +41,7 @@
 
     <div class="max-w-4xl mx-auto px-6 py-12 relative z-10">
         
+        <!-- Шапка -->
         <header class="flex justify-between items-center mb-24">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-gradient-to-b from-[#8e8e93] to-[#636366] flex items-center justify-center border border-white/10 shadow-sm shrink-0">
@@ -68,6 +72,7 @@
             </div>
         </header>
 
+        <!-- Hero -->
         <main class="mb-20">
             <div class="font-mono text-xs tracking-widest text-gray-500 mb-6 flex items-center gap-4">
                 <span class="w-8 h-[1px] bg-gray-600"></span>
@@ -102,61 +107,75 @@
             </div>
         </main>
 
+        <!-- Ссылки -->
         <section class="mb-20">
             <div class="font-mono text-xs tracking-widest text-gray-500 mb-6">// 01 / DIRECT LINKS</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <a href="https://t.me/AKTER_PRN" id="link-telegram" target="_blank" class="vercel-card md:col-span-2 p-6 flex flex-col md:flex-row items-center justify-between gap-6 group">
-                    <button class="card-edit-btn" onclick="editLink(event, 'link-telegram', 'tg')">Изменить ссылку</button>
+                
+                <!-- Telegram -->
+                <a href="https://t.me/AKTER_PRN" id="link-tg" target="_blank" class="vercel-card md:col-span-2 p-6 flex flex-col md:flex-row items-center justify-between gap-6 group">
+                    <button class="card-edit-btn" onclick="editLink(event, 'tg')">Изменить</button>
                     <div class="flex-grow w-full">
                         <div class="font-mono text-xs text-gray-500 mb-2 flex justify-between items-center w-full">
                             <span>// MESSENGER</span>
                             <i class="fa-solid fa-arrow-up-right-from-square opacity-0 group-hover:opacity-100 transition-opacity text-white"></i>
                         </div>
-                        <div class="text-3xl font-bold text-white mb-2">Telegram</div>
-                        <div id="text-telegram" class="font-mono text-sm text-gray-400">@AKTER_PRN</div>
+                        <div id="title-tg" class="text-3xl font-bold text-white mb-2">Telegram</div>
+                        <div id="sub-tg" class="font-mono text-sm text-gray-400">@AKTER_PRN</div>
                     </div>
                     <div class="qr-box">
-                        <img id="qr-telegram" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://t.me/AKTER_PRN&color=000000&bgcolor=FFFFFF" alt="QR Code">
+                        <img id="qr-tg" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://t.me/AKTER_PRN&color=000000&bgcolor=FFFFFF" alt="QR Code">
                         <div class="qr-icon-overlay"><i class="fa-solid fa-paper-plane text-white"></i></div>
                     </div>
                 </a>
-                <a href="https://www.youtube.com/@PrtBoyPH" id="link-youtube" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
-                    <button class="card-edit-btn" onclick="editLink(event, 'link-youtube', 'yt')">Изменить ссылку</button>
+
+                <!-- YouTube -->
+                <a href="https://www.youtube.com/@PrtBoyPH" id="link-yt" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
+                    <button class="card-edit-btn" onclick="editLink(event, 'yt')">Изменить</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// VIDEO</div><i class="fa-brands fa-youtube text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">YouTube</div><div id="text-youtube" class="font-mono text-xs text-gray-400">@PrtBoyPH</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div id="title-yt" class="text-xl font-bold text-white mb-1">YouTube</div><div id="sub-yt" class="font-mono text-xs text-gray-400">@PrtBoyPH</div></div></div>
                 </a>
+
+                <!-- Steam -->
                 <a href="https://steamcommunity.com/id/szapanski_" id="link-steam" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
-                    <button class="card-edit-btn" onclick="editLink(event, 'link-steam', 'steam')">Изменить ссылку</button>
+                    <button class="card-edit-btn" onclick="editLink(event, 'steam')">Изменить</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// GAMING</div><i class="fa-brands fa-steam text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Steam</div><div id="text-steam" class="font-mono text-xs text-gray-400">szapanski_</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div id="title-steam" class="text-xl font-bold text-white mb-1">Steam</div><div id="sub-steam" class="font-mono text-xs text-gray-400">szapanski_</div></div></div>
                 </a>
-                <a href="https://instagram.com/h4llo.qwerty" id="link-instagram" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
-                    <button class="card-edit-btn" onclick="editLink(event, 'link-instagram', 'inst')">Изменить ссылку</button>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/h4llo.qwerty" id="link-inst" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
+                    <button class="card-edit-btn" onclick="editLink(event, 'inst')">Изменить</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// SOCIAL</div><i class="fa-brands fa-instagram text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Instagram</div><div id="text-instagram" class="font-mono text-xs text-gray-400">@h4llo.qwerty</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div id="title-inst" class="text-xl font-bold text-white mb-1">Instagram</div><div id="sub-inst" class="font-mono text-xs text-gray-400">@h4llo.qwerty</div></div></div>
                 </a>
+
+                <!-- Discord -->
                 <button onclick="copyDiscord()" class="vercel-card p-6 flex flex-col justify-between h-40 text-left w-full group relative">
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// COMMUNITY</div><i class="fa-brands fa-discord text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Discord</div><div id="text-discord" class="font-mono text-xs text-gray-400 flex items-center gap-2">prt_man <i class="fa-regular fa-copy"></i></div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Discord</div><div id="sub-discord" class="font-mono text-xs text-gray-400 flex items-center gap-2">prt_man <i class="fa-regular fa-copy"></i></div></div></div>
                 </button>
+
+                <!-- Shop -->
                 <a href="https://t.me/prtprojectt" id="link-shop" target="_blank" class="vercel-card md:col-span-2 p-6 flex items-center justify-between group">
-                    <button class="card-edit-btn" onclick="editLink(event, 'link-shop', 'shop')">Изменить ссылку</button>
-                    <div class="flex-grow"><div class="font-mono text-xs text-gray-500 mb-1">// STORE / PROJECT</div><div class="text-xl font-bold text-white">PrT Shop</div></div>
+                    <button class="card-edit-btn" onclick="editLink(event, 'shop')">Изменить</button>
+                    <div class="flex-grow"><div class="font-mono text-xs text-gray-500 mb-1">// STORE / PROJECT</div><div id="title-shop" class="text-xl font-bold text-white">PrT Shop</div></div>
                 </a>
+
             </div>
         </section>
 
+        <!-- Отзывы -->
         <section class="mb-24 border-t border-white/10 pt-12">
             <div class="flex justify-between items-end mb-8">
                 <div>
                     <div class="font-mono text-xs tracking-widest text-gray-500 mb-2">// 02 / REVIEWS</div>
                     <h2 class="text-3xl font-bold">Отзывы</h2>
                 </div>
-                <button onclick="openReviewModal()" id="write-review-btn" class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors">
+                <button onclick="openReviewModal()" class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm hover:bg-gray-200 transition-colors">
                     Оставить отзыв
                 </button>
             </div>
-            
             <div id="reviews-container" class="flex flex-col gap-4">
                 <div class="text-gray-500 font-mono text-sm text-center py-8">Загрузка отзывов...</div>
             </div>
@@ -164,14 +183,11 @@
 
         <footer class="mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-xs text-gray-600">
             <div>© 2026 SZAPANSKI_ // PrT MaN PRODUCTION</div>
-            <div class="flex items-center gap-4">
-                <span>ALL SYSTEMS OPERATIONAL</span>
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            </div>
+            <div class="flex items-center gap-4"><span>ALL SYSTEMS OPERATIONAL</span><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span></div>
         </footer>
     </div>
 
-    <!-- Модальное окно АВТОРИЗАЦИИ/РЕГИСТРАЦИИ -->
+    <!-- Модалка Авторизации -->
     <div id="auth-modal" class="modal">
         <div class="modal-content">
             <div class="flex justify-between items-center mb-6">
@@ -188,11 +204,10 @@
         </div>
     </div>
 
-    <!-- Модальное окно ОТЗЫВОВ -->
+    <!-- Модалка Отзывов -->
     <div id="review-modal" class="modal">
         <div class="modal-content">
             <h3 class="text-2xl font-bold mb-4">Оставить отзыв</h3>
-            <p class="text-gray-400 text-sm mb-4">Ваш отзыв появится на сайте.</p>
             <input type="text" id="review-author" class="input-field" placeholder="Ваше имя (или ник)" required>
             <textarea id="review-text" class="input-field" rows="4" placeholder="Текст отзыва..." required></textarea>
             <div class="flex gap-4 mt-4">
@@ -220,93 +235,67 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        const ADMIN_EMAIL = "admin@szapanski.com"; // Укажи свой email, который создал в Firebase
-
+        const ADMIN_EMAIL = "admin@szapanski.com"; // Твой email админа
         let isLoginMode = true;
 
-        window.openLoginModal = () => {
-            isLoginMode = true;
-            document.getElementById('auth-modal-title').innerText = "Вход";
-            document.getElementById('auth-submit-btn').innerText = "Войти";
-            document.getElementById('auth-switch-text').innerText = "Нет аккаунта?";
-            document.getElementById('auth-switch-btn').innerText = "Зарегистрироваться";
+        // --- АВТОРИЗАЦИЯ ---
+        window.openLoginModal = () => { isLoginMode = true; updateAuthModal(); };
+        window.openRegisterModal = () => { isLoginMode = false; updateAuthModal(); };
+        window.closeAuthModal = () => { document.getElementById('auth-modal').classList.remove('active'); };
+        
+        function updateAuthModal() {
+            document.getElementById('auth-modal-title').innerText = isLoginMode ? "Вход" : "Регистрация";
+            document.getElementById('auth-submit-btn').innerText = isLoginMode ? "Войти" : "Создать аккаунт";
+            document.getElementById('auth-switch-text').innerText = isLoginMode ? "Нет аккаунта?" : "Уже есть аккаунт?";
+            document.getElementById('auth-switch-btn').innerText = isLoginMode ? "Зарегистрироваться" : "Войти";
             document.getElementById('auth-modal').classList.add('active');
-        };
+        }
 
-        window.openRegisterModal = () => {
-            isLoginMode = false;
-            document.getElementById('auth-modal-title').innerText = "Регистрация";
-            document.getElementById('auth-submit-btn').innerText = "Создать аккаунт";
-            document.getElementById('auth-switch-text').innerText = "Уже есть аккаунт?";
-            document.getElementById('auth-switch-btn').innerText = "Войти";
-            document.getElementById('auth-modal').classList.add('active');
-        };
-
-        window.closeAuthModal = () => {
-            document.getElementById('auth-modal').classList.remove('active');
-            document.getElementById('auth-email').value = '';
-            document.getElementById('auth-password').value = '';
-        };
-
-        window.switchAuthMode = () => {
-            if (isLoginMode) { openRegisterModal(); } else { openLoginModal(); }
-        };
+        window.switchAuthMode = () => { isLoginMode = !isLoginMode; updateAuthModal(); };
 
         window.submitAuth = async () => {
             const email = document.getElementById('auth-email').value.trim();
             const pass = document.getElementById('auth-password').value;
-            
-            if (!email || !pass) { alert("Заполните все поля."); return; }
-            if (pass.length < 6) { alert("Пароль должен быть не менее 6 символов."); return; }
+            if (!email || pass.length < 6) { alert("Проверьте email и пароль (мин. 6 символов)."); return; }
 
             try {
-                if (isLoginMode) {
-                    await signInWithEmailAndPassword(auth, email, pass);
-                } else {
-                    await createUserWithEmailAndPassword(auth, email, pass);
-                    alert("Аккаунт успешно создан!");
-                }
+                if (isLoginMode) { await signInWithEmailAndPassword(auth, email, pass); } 
+                else { await createUserWithEmailAndPassword(auth, email, pass); alert("Аккаунт создан!"); }
                 closeAuthModal();
-            } catch (e) {
-                alert("Ошибка: " + e.message);
-            }
+            } catch (e) { alert("Ошибка: " + e.message); }
         };
 
-        // Функция для загрузки текстов и ссылок из Firebase
-        async function loadSiteData() {
+        // --- ЗАГРУЗКА ДАННЫХ ---
+        async function loadData() {
+            // Загрузка текстов
             const textIds = ['headerName', 'productionName', 'mainNick', 'subTitle', 'bioText', 'bioSub'];
             for (const id of textIds) {
-                const docSnap = await getDoc(doc(db, "siteContent", id));
-                if (docSnap.exists()) {
-                    const el = document.getElementById(id);
-                    if (el) el.innerText = docSnap.data().text;
+                const snap = await getDoc(doc(db, "siteContent", id));
+                if (snap.exists()) document.getElementById(id).innerText = snap.data().text;
+            }
+
+            // Загрузка ссылок (название, подпись, ссылка)
+            const linkKeys = ['tg', 'yt', 'steam', 'inst', 'shop'];
+            for (const key of linkKeys) {
+                const snap = await getDoc(doc(db, "siteContent", `link_${key}`));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const linkEl = document.getElementById(`link-${key}`);
+                    if (data.url) linkEl.href = data.url;
+                    if (data.title) document.getElementById(`title-${key}`).innerText = data.title;
+                    if (data.sub && document.getElementById(`sub-${key}`)) document.getElementById(`sub-${key}`).innerText = data.sub;
+                    
+                    // Обновление QR для ТГ
+                    if (key === 'tg' && data.url) {
+                        document.getElementById('qr-tg').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${data.url}&color=000000&bgcolor=FFFFFF`;
+                    }
                 }
             }
 
-            // Загружаем ссылки
-            await loadLink('link-telegram', 'text-telegram', 'url-tg');
-            await loadLink('link-youtube', 'text-youtube', 'url-yt');
-            await loadLink('link-steam', 'text-steam', 'url-steam');
-            await loadLink('link-instagram', 'text-instagram', 'url-inst');
-            await loadLink('link-shop', null, 'url-shop');
-        }
-
-        async function loadLink(linkId, textId, dbKey) {
-            const docSnap = await getDoc(doc(db, "siteContent", dbKey));
-            if (docSnap.exists()) {
-                const linkEl = document.getElementById(linkId);
-                if (linkEl && linkEl.tagName === 'A') {
-                    linkEl.href = docSnap.data().url;
-                }
-                // Обновляем текст, если передан textId
-                if (textId) {
-                    const textEl = document.getElementById(textId);
-                    if (textEl) textEl.innerText = docSnap.data().url.replace('https://', '');
-                }
-                // Обновляем QR, если это телеграм
-                if (dbKey === 'url-tg') {
-                    document.getElementById('qr-telegram').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${docSnap.data().url}&color=000000&bgcolor=FFFFFF`;
-                }
+            // Discord ник
+            const discSnap = await getDoc(doc(db, "siteContent", "discordNick"));
+            if (discSnap.exists()) {
+                document.getElementById('sub-discord').innerHTML = `${discSnap.data().text} <i class="fa-regular fa-copy"></i>`;
             }
         }
 
@@ -322,156 +311,127 @@
                 if (user) {
                     authButtons.classList.add('hidden');
                     logoutBtn.classList.remove('hidden');
-                    if (user.email === ADMIN_EMAIL) { document.body.classList.add('is-admin'); }
+                    if (user.email === ADMIN_EMAIL) document.body.classList.add('is-admin');
                 } else {
                     authButtons.classList.remove('hidden');
                     logoutBtn.classList.add('hidden');
                     document.body.classList.remove('is-admin');
                 }
                 
-                loadSiteData();
+                loadData();
                 loadReviews(user);
             });
         });
 
-        // Сохранение текста
-        window.saveData = async (id, newText) => {
-            if(!auth.currentUser) return;
-            try { 
-                await setDoc(doc(db, "siteContent", id), { text: newText }, { merge: true }); 
-            } catch(e) { alert("Ошибка: " + e.message); }
-        };
-        
-        window.editField = (id) => {
+        // --- РЕДАКТИРОВАНИЕ ТЕКСТА ---
+        window.editField = async (id) => {
+            if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
             const el = document.getElementById(id);
             const newText = prompt("Введите новый текст:", el.innerText);
             if (newText !== null && newText !== el.innerText) {
                 el.innerText = newText; 
-                window.saveData(id, newText);
+                await setDoc(doc(db, "siteContent", id), { text: newText }, { merge: true });
             }
         };
 
-        // Сохранение ссылок
-        window.editLink = async (event, elementId, dbKey) => {
-            event.preventDefault();
+        // --- РЕДАКТИРОВАНИЕ ССЫЛОК (ДВА ОКНА) ---
+        window.editLink = async (event, key) => {
+            event.preventDefault(); // Отменяем переход по ссылке
             if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
 
-            const linkEl = document.getElementById(elementId);
-            const newUrl = prompt("Введите новую ссылку (начиная с https://):", linkEl.href);
-            if (newUrl && newUrl !== linkEl.href) {
-                try {
-                    await setDoc(doc(db, "siteContent", dbKey), { url: newUrl }, { merge: true });
-                    linkEl.href = newUrl;
-                    if (dbKey === 'tg') {
-                        document.getElementById('qr-telegram').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${newUrl}&color=000000&bgcolor=FFFFFF`;
-                    }
-                    // Меняем текст на карточке
-                    if (dbKey === 'url-tg') document.getElementById('text-telegram').innerText = newUrl.replace('https://', '');
-                    if (dbKey === 'url-yt') document.getElementById('text-youtube').innerText = newUrl.replace('https://', '');
-                    if (dbKey === 'url-inst') document.getElementById('text-instagram').innerText = newUrl.replace('https://', '');
-                    if (dbKey === 'url-steam') document.getElementById('text-steam').innerText = newUrl.replace('https://', '');
-                } catch(e) { alert("Ошибка: " + e.message); }
-            }
-        };
+            const titleEl = document.getElementById(`title-${key}`);
+            const subEl = document.getElementById(`sub-${key}`);
+            const linkEl = document.getElementById(`link-${key}`);
 
-        window.copyDiscord = async () => {
-            const docSnap = await getDoc(doc(db, "siteContent", "discordNick"));
-            let nick = "prt_man";
-            if (docSnap.exists()) nick = docSnap.data().text;
-            navigator.clipboard.writeText(nick).then(() => { alert(`Никнейм Discord (${nick}) скопирован!`); });
+            // Окно 1: Название
+            const newTitle = prompt("Введите новое НАЗВАНИЕ (например, Telegram):", titleEl ? titleEl.innerText : "");
+            if (newTitle === null) return; // Отмена
+
+            // Окно 2: Ссылка (и подпись)
+            const newUrl = prompt("Введите новую ССЫЛКУ (начиная с https://):", linkEl.href);
+            if (newUrl === null) return;
+
+            // Обновляем на экране
+            if (titleEl && newTitle) titleEl.innerText = newTitle;
+            if (linkEl && newUrl) linkEl.href = newUrl;
+            
+            // Обновляем подпись (убираем https://)
+            let newSub = newUrl.replace('https://', '');
+            if (subEl && key !== 'discord') subEl.innerText = newSub;
+
+            // Обновляем QR (только для ТГ)
+            if (key === 'tg') {
+                document.getElementById('qr-tg').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${newUrl}&color=000000&bgcolor=FFFFFF`;
+            }
+
+            // Сохраняем в Firebase
+            try {
+                await setDoc(doc(db, "siteContent", `link_${key}`), { 
+                    title: newTitle || titleEl.innerText, 
+                    url: newUrl || linkEl.href,
+                    sub: newSub
+                }, { merge: true });
+            } catch(e) { alert("Ошибка сохранения: " + e.message); }
         };
 
         // --- ОТЗЫВЫ ---
-
         window.openReviewModal = () => {
-            if (!auth.currentUser) {
-                alert("Пожалуйста, войдите или зарегистрируйтесь, чтобы оставить отзыв.");
-                openLoginModal();
-                return;
-            }
+            if (!auth.currentUser) { alert("Войдите, чтобы оставить отзыв."); openLoginModal(); return; }
             document.getElementById('review-modal').classList.add('active');
         };
-
-        window.closeReviewModal = () => {
-            document.getElementById('review-modal').classList.remove('active');
-            document.getElementById('review-text').value = '';
-        };
+        window.closeReviewModal = () => { document.getElementById('review-modal').classList.remove('active'); };
 
         window.submitReview = async () => {
             if (!auth.currentUser) return;
             const author = document.getElementById('review-author').value.trim();
             const text = document.getElementById('review-text').value.trim();
-            
-            if (!author || !text) { alert("Пожалуйста, заполните имя и текст отзыва."); return; }
+            if (!author || !text) { alert("Заполните все поля."); return; }
 
             try {
                 await addDoc(collection(db, "reviews"), {
-                    author: author,
-                    text: text,
-                    userId: auth.currentUser.uid,
-                    userEmail: auth.currentUser.email,
-                    timestamp: new Date()
+                    author, text, userId: auth.currentUser.uid, userEmail: auth.currentUser.email, timestamp: new Date()
                 });
-                closeReviewModal();
-                loadReviews(auth.currentUser);
-                alert("Спасибо за отзыв!");
-            } catch (e) {
-                alert("Ошибка отправки: " + e.message);
-            }
+                closeReviewModal(); loadReviews(auth.currentUser); alert("Спасибо за отзыв!");
+            } catch (e) { alert("Ошибка: " + e.message); }
         };
 
         async function loadReviews(user) {
             const container = document.getElementById('reviews-container');
             container.innerHTML = '<div class="text-gray-500 font-mono text-sm text-center py-8">Загрузка...</div>';
-            
             try {
-                const q = query(collection(db, "reviews"), orderBy("timestamp", "desc"));
-                const querySnapshot = await getDocs(q);
+                const snap = await getDocs(query(collection(db, "reviews"), orderBy("timestamp", "desc")));
                 container.innerHTML = '';
-                
-                if (querySnapshot.empty) {
-                    container.innerHTML = '<div class="text-gray-500 font-mono text-sm text-center py-8">Пока нет отзывов. Станьте первым!</div>';
-                    return;
-                }
+                if (snap.empty) { container.innerHTML = '<div class="text-gray-500 text-center py-8">Пока нет отзывов.</div>'; return; }
 
-                querySnapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
+                snap.forEach((d) => {
+                    const data = d.data();
                     const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString('ru-RU') : 'Недавно';
                     const isAdmin = user && user.email === ADMIN_EMAIL;
-
-                    const reviewHTML = `
-                        <div class="vercel-card p-6 relative group">
+                    container.innerHTML += `
+                        <div class="vercel-card p-6 relative">
                             <div class="flex justify-between items-start mb-2">
                                 <div class="font-bold text-white">${data.author}</div>
                                 <div class="text-xs text-gray-500 font-mono">${date}</div>
                             </div>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-4">${data.text}</p>
-                            ${isAdmin ? `
-                            <div class="pt-4 border-t border-white/5 flex justify-end">
-                                <button onclick="banAndDeleteReview('${docSnap.id}', '${data.userId}')" class="text-red-400 hover:text-red-300 text-xs font-mono flex items-center gap-2">
-                                    <i class="fa-solid fa-ban"></i> Заблокировать и удалить
-                                </button>
-                            </div>
-                            ` : ''}
-                        </div>
-                    `;
-                    container.innerHTML += reviewHTML;
+                            <p class="text-gray-300 text-sm mb-4">${data.text}</p>
+                            ${isAdmin ? `<div class="pt-4 border-t border-white/5 flex justify-end"><button onclick="deleteReview('${d.id}')" class="text-red-400 hover:text-red-300 text-xs font-mono"><i class="fa-solid fa-ban"></i> Удалить</button></div>` : ''}
+                        </div>`;
                 });
-            } catch (e) {
-                container.innerHTML = `<div class="text-red-500 font-mono text-sm text-center py-8">Ошибка загрузки: ${e.message}</div>`;
-            }
+            } catch (e) { container.innerHTML = `<div class="text-red-500 text-center py-8">Ошибка: ${e.message}</div>`; }
         }
 
-        window.banAndDeleteReview = async (reviewId, userId) => {
-            if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
-            if(confirm("Вы уверены, что хотите удалить отзыв и заблокировать этого пользователя?")) {
-                try {
-                    if (userId) { await setDoc(doc(db, "bannedUsers", userId), { banned: true }); }
-                    await deleteDoc(doc(db, "reviews", reviewId));
-                    alert("Пользователь заблокирован, отзыв удален.");
-                    loadReviews(auth.currentUser);
-                } catch (e) { alert("Ошибка блокировки: " + e.message); }
+        window.deleteReview = async (id) => {
+            if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
+            if(confirm("Удалить отзыв?")) {
+                await deleteDoc(doc(db, "reviews", id));
+                loadReviews(auth.currentUser);
             }
+        };
+
+        window.copyDiscord = async () => {
+            const snap = await getDoc(doc(db, "siteContent", "discordNick"));
+            let nick = snap.exists() ? snap.data().text : "prt_man";
+            navigator.clipboard.writeText(nick).then(() => alert(`Ник (${nick}) скопирован!`));
         };
     </script>
 </body>
