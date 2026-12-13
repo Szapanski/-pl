@@ -18,16 +18,12 @@
         .qr-box { background: #fff; padding: 12px; border-radius: 12px; position: relative; box-shadow: 0 0 30px rgba(255,255,255,0.1); }
         .qr-box img { display: block; width: 110px; height: 110px; }
         .qr-icon-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #000; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 2px solid #fff; }
-        
         .edit-btn { display: none; margin-left: 10px; color: #888; cursor: pointer; font-size: 0.8em; transition: 0.2s; }
         .edit-btn:hover { color: #fff; }
         body.is-admin .edit-btn { display: inline-block; }
-        
         .card-edit-btn { display: none; position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 6px; color: #fff; font-size: 12px; cursor: pointer; z-index: 50; transition: 0.2s; }
         .card-edit-btn:hover { background: #fff; color: #000; }
         body.is-admin .card-edit-btn { display: block; }
-
-        /* Стили для модальных окон */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100; align-items: center; justify-content: center; }
         .modal.active { display: flex; }
         .modal-content { background: #111; border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 16px; width: 100%; max-width: 400px; }
@@ -42,7 +38,6 @@
 
     <div class="max-w-4xl mx-auto px-6 py-12 relative z-10">
         
-        <!-- Шапка -->
         <header class="flex justify-between items-center mb-24">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-gradient-to-b from-[#8e8e93] to-[#636366] flex items-center justify-center border border-white/10 shadow-sm shrink-0">
@@ -57,9 +52,8 @@
             <div class="flex items-center gap-4">
                 <div class="hidden md:flex border border-white/10 bg-white/[0.02] rounded-full px-4 py-1.5 text-xs font-mono text-gray-400 items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    Warszawa, 🇵🇱
+                    LUBLIN, PL 🇵🇱
                 </div>
-                <!-- Кнопки входа/регистрации -->
                 <div id="auth-buttons" class="flex gap-2">
                     <button id="login-btn" class="border border-white/10 bg-white/[0.05] hover:bg-white/10 rounded-full px-4 py-1.5 text-xs font-mono text-gray-300 transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-lock"></i> Войти
@@ -68,14 +62,12 @@
                         Регистрация
                     </button>
                 </div>
-                <!-- Кнопка выхода (скрыта по умолчанию) -->
                 <button id="logout-btn" class="hidden border border-white/10 bg-white/[0.05] hover:bg-white/10 rounded-full px-4 py-1.5 text-xs font-mono text-gray-300 transition-colors flex items-center gap-2">
                     <i class="fa-solid fa-right-from-bracket"></i> Выйти
                 </button>
             </div>
         </header>
 
-        <!-- Hero секция -->
         <main class="mb-20">
             <div class="font-mono text-xs tracking-widest text-gray-500 mb-6 flex items-center gap-4">
                 <span class="w-8 h-[1px] bg-gray-600"></span>
@@ -110,7 +102,6 @@
             </div>
         </main>
 
-        <!-- Сетка ссылок -->
         <section class="mb-20">
             <div class="font-mono text-xs tracking-widest text-gray-500 mb-6">// 01 / DIRECT LINKS</div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -122,7 +113,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square opacity-0 group-hover:opacity-100 transition-opacity text-white"></i>
                         </div>
                         <div class="text-3xl font-bold text-white mb-2">Telegram</div>
-                        <div class="font-mono text-sm text-gray-400">@AKTER_PRN</div>
+                        <div id="text-telegram" class="font-mono text-sm text-gray-400">@AKTER_PRN</div>
                     </div>
                     <div class="qr-box">
                         <img id="qr-telegram" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://t.me/AKTER_PRN&color=000000&bgcolor=FFFFFF" alt="QR Code">
@@ -132,17 +123,17 @@
                 <a href="https://www.youtube.com/@PrtBoyPH" id="link-youtube" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
                     <button class="card-edit-btn" onclick="editLink(event, 'link-youtube', 'yt')">Изменить ссылку</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// VIDEO</div><i class="fa-brands fa-youtube text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">YouTube</div><div class="font-mono text-xs text-gray-400">@PrtBoyPH</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">YouTube</div><div id="text-youtube" class="font-mono text-xs text-gray-400">@PrtBoyPH</div></div></div>
                 </a>
                 <a href="https://steamcommunity.com/id/szapanski_" id="link-steam" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
                     <button class="card-edit-btn" onclick="editLink(event, 'link-steam', 'steam')">Изменить ссылку</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// GAMING</div><i class="fa-brands fa-steam text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Steam</div><div class="font-mono text-xs text-gray-400">szapanski_</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Steam</div><div id="text-steam" class="font-mono text-xs text-gray-400">szapanski_</div></div></div>
                 </a>
                 <a href="https://instagram.com/h4llo.qwerty" id="link-instagram" target="_blank" class="vercel-card p-6 flex flex-col justify-between h-40 group">
                     <button class="card-edit-btn" onclick="editLink(event, 'link-instagram', 'inst')">Изменить ссылку</button>
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// SOCIAL</div><i class="fa-brands fa-instagram text-xl text-gray-500"></i></div>
-                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Instagram</div><div class="font-mono text-xs text-gray-400">@h4llo.qwerty</div></div></div>
+                    <div class="flex justify-between items-end w-full"><div><div class="text-xl font-bold text-white mb-1">Instagram</div><div id="text-instagram" class="font-mono text-xs text-gray-400">@h4llo.qwerty</div></div></div>
                 </a>
                 <button onclick="copyDiscord()" class="vercel-card p-6 flex flex-col justify-between h-40 text-left w-full group relative">
                     <div class="flex justify-between items-start w-full"><div class="font-mono text-xs text-gray-500">// COMMUNITY</div><i class="fa-brands fa-discord text-xl text-gray-500"></i></div>
@@ -155,7 +146,6 @@
             </div>
         </section>
 
-        <!-- СЕКЦИЯ: ОТЗЫВЫ -->
         <section class="mb-24 border-t border-white/10 pt-12">
             <div class="flex justify-between items-end mb-8">
                 <div>
@@ -188,12 +178,9 @@
                 <h3 id="auth-modal-title" class="text-2xl font-bold">Вход</h3>
                 <button onclick="closeAuthModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            
             <input type="email" id="auth-email" class="input-field" placeholder="Email" required>
             <input type="password" id="auth-password" class="input-field" placeholder="Пароль" required>
-            
             <button onclick="submitAuth()" id="auth-submit-btn" class="w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition mt-2 mb-4">Войти</button>
-            
             <div class="text-center text-sm text-gray-400">
                 <span id="auth-switch-text">Нет аккаунта?</span> 
                 <button onclick="switchAuthMode()" id="auth-switch-btn" class="text-white hover:underline">Зарегистрироваться</button>
@@ -215,7 +202,6 @@
         </div>
     </div>
 
-    <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -234,13 +220,10 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // --- ТВОЙ EMAIL АДМИНА ---
-        const ADMIN_EMAIL = "bnapaleon1@gmail.com"; // Укажи тот email, который ты создал в Firebase
+        const ADMIN_EMAIL = "admin@szapanski.com"; // Укажи свой email, который создал в Firebase
 
-        // Переменная для хранения текущего режима (вход или регистрация)
         let isLoginMode = true;
 
-        // Открытие/закрытие модалки авторизации
         window.openLoginModal = () => {
             isLoginMode = true;
             document.getElementById('auth-modal-title').innerText = "Вход";
@@ -266,31 +249,22 @@
         };
 
         window.switchAuthMode = () => {
-            if (isLoginMode) {
-                openRegisterModal();
-            } else {
-                openLoginModal();
-            }
+            if (isLoginMode) { openRegisterModal(); } else { openLoginModal(); }
         };
 
-        // Отправка формы (вход или регистрация)
         window.submitAuth = async () => {
             const email = document.getElementById('auth-email').value.trim();
             const pass = document.getElementById('auth-password').value;
             
-            if (!email || !pass) {
-                alert("Заполните все поля."); return;
-            }
-            if (pass.length < 6) {
-                alert("Пароль должен быть не менее 6 символов."); return;
-            }
+            if (!email || !pass) { alert("Заполните все поля."); return; }
+            if (pass.length < 6) { alert("Пароль должен быть не менее 6 символов."); return; }
 
             try {
                 if (isLoginMode) {
                     await signInWithEmailAndPassword(auth, email, pass);
                 } else {
                     await createUserWithEmailAndPassword(auth, email, pass);
-                    alert("Аккаунт успешно создан! Теперь вы можете писать отзывы.");
+                    alert("Аккаунт успешно создан!");
                 }
                 closeAuthModal();
             } catch (e) {
@@ -298,7 +272,44 @@
             }
         };
 
-        // Обработка кнопок в шапке
+        // Функция для загрузки текстов и ссылок из Firebase
+        async function loadSiteData() {
+            const textIds = ['headerName', 'productionName', 'mainNick', 'subTitle', 'bioText', 'bioSub'];
+            for (const id of textIds) {
+                const docSnap = await getDoc(doc(db, "siteContent", id));
+                if (docSnap.exists()) {
+                    const el = document.getElementById(id);
+                    if (el) el.innerText = docSnap.data().text;
+                }
+            }
+
+            // Загружаем ссылки
+            await loadLink('link-telegram', 'text-telegram', 'url-tg');
+            await loadLink('link-youtube', 'text-youtube', 'url-yt');
+            await loadLink('link-steam', 'text-steam', 'url-steam');
+            await loadLink('link-instagram', 'text-instagram', 'url-inst');
+            await loadLink('link-shop', null, 'url-shop');
+        }
+
+        async function loadLink(linkId, textId, dbKey) {
+            const docSnap = await getDoc(doc(db, "siteContent", dbKey));
+            if (docSnap.exists()) {
+                const linkEl = document.getElementById(linkId);
+                if (linkEl && linkEl.tagName === 'A') {
+                    linkEl.href = docSnap.data().url;
+                }
+                // Обновляем текст, если передан textId
+                if (textId) {
+                    const textEl = document.getElementById(textId);
+                    if (textEl) textEl.innerText = docSnap.data().url.replace('https://', '');
+                }
+                // Обновляем QR, если это телеграм
+                if (dbKey === 'url-tg') {
+                    document.getElementById('qr-telegram').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${docSnap.data().url}&color=000000&bgcolor=FFFFFF`;
+                }
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById('login-btn').onclick = openLoginModal;
             document.getElementById('register-btn').onclick = openRegisterModal;
@@ -311,10 +322,7 @@
                 if (user) {
                     authButtons.classList.add('hidden');
                     logoutBtn.classList.remove('hidden');
-                    
-                    if (user.email === ADMIN_EMAIL) {
-                        document.body.classList.add('is-admin');
-                    }
+                    if (user.email === ADMIN_EMAIL) { document.body.classList.add('is-admin'); }
                 } else {
                     authButtons.classList.remove('hidden');
                     logoutBtn.classList.add('hidden');
@@ -326,50 +334,24 @@
             });
         });
 
-        // Загрузка данных сайта (текст и ссылки)
-        async function loadSiteData() {
-            const idsToLoad = ['headerName', 'productionName', 'mainNick', 'subTitle', 'bioText', 'bioSub'];
-            for (const id of idsToLoad) {
-                const docSnap = await getDoc(doc(db, "siteContent", id));
-                if (docSnap.exists()) {
-                    const el = document.getElementById(id);
-                    if (el) el.innerText = docSnap.data().text;
-                }
-            }
-            await loadLinkData('link-telegram', 'url-tg');
-            await loadLinkData('link-youtube', 'url-yt');
-            await loadLinkData('link-steam', 'url-steam');
-            await loadLinkData('link-instagram', 'url-inst');
-            await loadLinkData('link-shop', 'url-shop');
-        }
-
-        async function loadLinkData(elementId, dbKey) {
-            const docSnap = await getDoc(doc(db, "siteContent", dbKey));
-            if (docSnap.exists()) {
-                const linkEl = document.getElementById(elementId);
-                if (linkEl && linkEl.tagName === 'A') {
-                    linkEl.href = docSnap.data().url;
-                }
-                if (dbKey === 'url-tg') {
-                    document.getElementById('qr-telegram').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${docSnap.data().url}&color=000000&bgcolor=FFFFFF`;
-                }
-            }
-        }
-
+        // Сохранение текста
         window.saveData = async (id, newText) => {
             if(!auth.currentUser) return;
-            try { await setDoc(doc(db, "siteContent", id), { text: newText }, { merge: true }); } 
-            catch(e) { alert("Ошибка: " + e.message); }
+            try { 
+                await setDoc(doc(db, "siteContent", id), { text: newText }, { merge: true }); 
+            } catch(e) { alert("Ошибка: " + e.message); }
         };
         
         window.editField = (id) => {
             const el = document.getElementById(id);
             const newText = prompt("Введите новый текст:", el.innerText);
             if (newText !== null && newText !== el.innerText) {
-                el.innerText = newText; window.saveData(id, newText);
+                el.innerText = newText; 
+                window.saveData(id, newText);
             }
         };
 
+        // Сохранение ссылок
         window.editLink = async (event, elementId, dbKey) => {
             event.preventDefault();
             if(!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
@@ -383,6 +365,11 @@
                     if (dbKey === 'tg') {
                         document.getElementById('qr-telegram').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${newUrl}&color=000000&bgcolor=FFFFFF`;
                     }
+                    // Меняем текст на карточке
+                    if (dbKey === 'url-tg') document.getElementById('text-telegram').innerText = newUrl.replace('https://', '');
+                    if (dbKey === 'url-yt') document.getElementById('text-youtube').innerText = newUrl.replace('https://', '');
+                    if (dbKey === 'url-inst') document.getElementById('text-instagram').innerText = newUrl.replace('https://', '');
+                    if (dbKey === 'url-steam') document.getElementById('text-steam').innerText = newUrl.replace('https://', '');
                 } catch(e) { alert("Ошибка: " + e.message); }
             }
         };
@@ -394,7 +381,7 @@
             navigator.clipboard.writeText(nick).then(() => { alert(`Никнейм Discord (${nick}) скопирован!`); });
         };
 
-        // --- ЛОГИКА ОТЗЫВОВ ---
+        // --- ОТЗЫВЫ ---
 
         window.openReviewModal = () => {
             if (!auth.currentUser) {
@@ -415,10 +402,7 @@
             const author = document.getElementById('review-author').value.trim();
             const text = document.getElementById('review-text').value.trim();
             
-            if (!author || !text) {
-                alert("Пожалуйста, заполните имя и текст отзыва.");
-                return;
-            }
+            if (!author || !text) { alert("Пожалуйста, заполните имя и текст отзыва."); return; }
 
             try {
                 await addDoc(collection(db, "reviews"), {
@@ -443,7 +427,6 @@
             try {
                 const q = query(collection(db, "reviews"), orderBy("timestamp", "desc"));
                 const querySnapshot = await getDocs(q);
-                
                 container.innerHTML = '';
                 
                 if (querySnapshot.empty) {
@@ -454,7 +437,6 @@
                 querySnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString('ru-RU') : 'Недавно';
-                    
                     const isAdmin = user && user.email === ADMIN_EMAIL;
 
                     const reviewHTML = `
@@ -464,7 +446,6 @@
                                 <div class="text-xs text-gray-500 font-mono">${date}</div>
                             </div>
                             <p class="text-gray-300 text-sm leading-relaxed mb-4">${data.text}</p>
-                            
                             ${isAdmin ? `
                             <div class="pt-4 border-t border-white/5 flex justify-end">
                                 <button onclick="banAndDeleteReview('${docSnap.id}', '${data.userId}')" class="text-red-400 hover:text-red-300 text-xs font-mono flex items-center gap-2">
@@ -483,21 +464,15 @@
 
         window.banAndDeleteReview = async (reviewId, userId) => {
             if (!auth.currentUser || auth.currentUser.email !== ADMIN_EMAIL) return;
-            
             if(confirm("Вы уверены, что хотите удалить отзыв и заблокировать этого пользователя?")) {
                 try {
-                    if (userId) {
-                        await setDoc(doc(db, "bannedUsers", userId), { banned: true });
-                    }
+                    if (userId) { await setDoc(doc(db, "bannedUsers", userId), { banned: true }); }
                     await deleteDoc(doc(db, "reviews", reviewId));
                     alert("Пользователь заблокирован, отзыв удален.");
                     loadReviews(auth.currentUser);
-                } catch (e) {
-                    alert("Ошибка блокировки: " + e.message);
-                }
+                } catch (e) { alert("Ошибка блокировки: " + e.message); }
             }
         };
-
     </script>
 </body>
 </html>
